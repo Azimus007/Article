@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Опубликовать материал — Дом Науки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Дом Науки</a>
+
+      <nav class="nav" id="nav">
+        <button id="menuBtn" class="menu-btn" aria-label="menu">☰</button>
+        <ul class="nav-list" id="navList">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="about.html">О журнале</a></li>
+          <li><a href="publish.html">Опубликовать</a></li>
+          <li><a href="archive.html">Архив</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container content">
+    <h1>Отправка материала</h1>
+
+    <form id="publishForm" class="form">
+      <label>Ваше имя
+        <input type="text" name="author" required placeholder="Введите имя">
+      </label>
+
+      <label>Email
+        <input type="email" name="email" required placeholder="Введите email">
+      </label>
+
+      <label>Название статьи
+        <input type="text" name="title" required placeholder="Введите название">
+      </label>
+
+      <label>Файл статьи (PDF)
+        <input type="file" name="file" accept=".pdf" required>
+      </label>
+
+      <button class="btn primary" type="submit">Отправить</button>
+    </form>
+
+    <p class="note">(Это демонстрационная версия: файл не будет реально отправлен. Для настоящей отправки нужен сервер или сервис обработки форм.)</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2016–2025 «Дом Науки».</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

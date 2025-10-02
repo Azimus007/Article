@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Архив журнала</title>
+  <style>
+    :root {
+      --bg-color: #f0f2f5;
+      --card-bg: #ffffff;
+      --accent: #0077ff;
+      --text: #333;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg-color);
+      margin: 0;
+      padding: 20px;
+      color: var(--text);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+      color: var(--accent);
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .archive-month {
+      background: var(--card-bg);
+      padding: 20px;
+      margin: 0 auto 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px var(--shadow);
+      max-width: 700px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .archive-month:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .archive-month h2 {
+      margin-bottom: 15px;
+      border-left: 5px solid var(--accent);
+      padding-left: 10px;
+      font-size: 1.4rem;
+      text-transform: capitalize;
+    }
+
+    .archive-item {
+      margin: 8px 0;
+    }
+
+    .archive-item a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .archive-item a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Архив журнала</h1>
+  <div id="archive"></div>
+
+  <footer>
+    © 2025 Журнал. Все права защищены.
+  </footer>
+
+  <script>
+    // Список выпусков
+    const issues = [
+      { title: "Выпуск №5", date: "2025-09-01", link: "issues/issue5.pdf" },
+      { title: "Выпуск №4", date: "2025-08-01", link: "issues/issue4.pdf" },
+      { title: "Выпуск №3", date: "2025-07-01", link: "issues/issue3.pdf" },
+      { title: "Выпуск №2", date: "2025-06-01", link: "issues/issue2.pdf" },
+      { title: "Выпуск №1", date: "2025-05-01", link: "issues/issue1.pdf" }
+    ];
+
+    // Сортировка по дате
+    issues.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    const archiveContainer = document.getElementById("archive");
+    const grouped = {};
+
+    issues.forEach(issue => {
+      const date = new Date(issue.date);
+      const month = date.toLocaleString("ru-RU", { month: "long", year: "numeric" });
+      if (!grouped[month]) grouped[month] = [];
+      grouped[month].push(issue);
+    });
+
+    for (let month in grouped) {
+      const monthDiv = document.createElement("div");
+      monthDiv.classList.add("archive-month");
+
+      const monthTitle = document.createElement("h2");
+      monthTitle.textContent = month.charAt(0).toUpperCase() + month.slice(1);
+      monthDiv.appendChild(monthTitle);
+
+      grouped[month].forEach(issue => {
+        const item = document.createElement("div");
+        item.classList.add("archive-item");
+        item.innerHTML = `<a href="${issue.link}" target="_blank">${issue.title}</a>`;
+        monthDiv.appendChild(item);
+      });
+
+      archiveContainer.appendChild(monthDiv);
+    }
+  </script>
+</body>
+</html>
